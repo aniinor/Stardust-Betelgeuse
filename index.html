@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARDUST | The Life of Betelgeuse</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #090b18;
+  --panel: #15182a;
+  --cream: #f4e9d5;
+  --muted: #a8a7ba;
+  --gold: #f4b942;
+  --orange: #e98245;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #ffffff15;
+}
+.logo { letter-spacing: 4px; font-size: 14px; font-weight: 700; }
+.logo span { color: var(--gold); }
+.header-note { color: var(--muted); font-size: 12px; letter-spacing: 2px; }
+main { max-width: 1050px; margin: auto; padding: 45px 24px 70px; }
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+h1 { font-size: clamp(58px, 10vw, 105px); line-height: .9; margin: 20px 0; }
+h1 span { color: var(--orange); font-style: italic; }
+.hero p { max-width: 500px; color: var(--muted); line-height: 1.8; }
+.hero img { width: min(260px, 65vw); height: 220px; object-fit: contain; margin: 10px 0; }
+.primary, .secondary {
+  border: 0; padding: 14px 24px; border-radius: 3px;
+  background: var(--gold); color: #171321; font-weight: 700;
+  margin-top: 20px;
+}
+.primary:hover { background: #ffcf69; }
+.secondary { background: transparent; color: var(--cream); border: 1px solid #ffffff40; }
+.hidden { display: none !important; }
+.story { display: none; }
+.story.active { display: block; animation: appear .5s ease; }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.progress-wrap { margin-bottom: 35px; }
+.progress-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; letter-spacing: 2px; margin-bottom: 10px; }
+.progress { height: 2px; background: #ffffff20; }
+.progress-fill { height: 2px; width: 14.28%; background: var(--gold); transition: width .3s; }
+.chapter { color: var(--gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+.story h2 { font-size: clamp(42px, 7vw, 68px); margin: 12px 0; }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; margin-top: 25px; }
+.art {
+  background: radial-gradient(ellipse, #29233a 0%, #121426 65%, #0b0d1b 100%);
+  border: 1px solid #ffffff12; min-height: 340px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.art img { width: 100%; height: 300px; object-fit: contain; }
+.copy p { color: var(--muted); line-height: 1.9; font-size: 14px; }
+.fact {
+  margin-top: 22px; padding: 17px 20px;
+  border-left: 2px solid var(--orange); background: #ffffff08;
+  color: var(--cream); font-size: 13px; line-height: 1.7;
+}
+.fact strong { color: var(--gold); display: block; margin-bottom: 4px; }
+.controls { display: flex; justify-content: space-between; margin-top: 35px; }
+.controls button { margin: 0; }
+.timeline {
+  display: flex; justify-content: space-between; gap: 8px;
+  margin: 35px 0 0; overflow-x: auto; padding-bottom: 8px;
+}
+.timeline span { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.timeline span.current { color: var(--gold); }
+.quiz {
+  margin-top: 30px; padding: 25px; background: var(--panel);
+  border: 1px solid #ffffff18;
+}
+.quiz h3 { font-size: 28px; margin: 0 0 10px; }
+.quiz p { color: var(--muted); font-size: 13px; }
+.answers { display: grid; gap: 9px; margin-top: 18px; }
+.answers button {
+  text-align: left; padding: 13px 15px; color: var(--cream);
+  background: #ffffff08; border: 1px solid #ffffff20; border-radius: 3px;
+}
+.answers button:hover { border-color: var(--gold); }
+.answers button:disabled { cursor: default; opacity: .75; }
+.feedback { min-height: 24px; color: var(--gold) !important; }
+footer { text-align: center; padding: 25px; border-top: 1px solid #ffffff15; color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+@media(max-width:700px) {
+  .story-grid { grid-template-columns: 1fr; gap: 22px; }
+  .art { min-height: 260px; }
+  .art img { height: 230px; }
+  header { padding: 18px 5%; }
+  main { padding-top: 30px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">STAR<span>DUST</span></div>
+  <div class="header-note">An exploration of stellar life</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">A journey through the universe</div>
+  <h1>The life of<br><span>Betelgeuse.</span></h1>
+  <img src="images/01-betelguese-cover.png" alt="Hand-drawn illustration of a glowing red-orange star">
+  <p>Every star has a story. Travel through the life of a massive star, from a cloud of gas and dust to its extraordinary final chapter.</p>
+  <button class="primary" onclick="startJourney()">BEGIN EXPLORATION ↗</button>
+  <p style="font-size:11px;letter-spacing:2px">7 STAGES, ONE STELLAR JOURNEY</p>
+</section>
+
+<section id="journey" class="hidden">
+  <div class="progress-wrap">
+    <div class="progress-label"><span>STELLAR EVOLUTION</span><span id="count">01 / 07</span></div>
+    <div class="progress"><div class="progress-fill" id="bar"></div></div>
+  </div>
+
+  <article class="story active">
+    <div class="chapter">01 — The beginning</div>
+    <h2>A cloud of possibilities.</h2>
+    <div class="story-grid">
+      <div class="art"><img src="images/2-molecular-cloud.png" alt="Illustration of a molecular cloud"></div>
+      <div class="copy">
+        <p>Stars begin their lives inside enormous clouds of gas and dust called molecular clouds. These cold regions contain mostly hydrogen, along with helium and tiny dust particles.</p>
+        <p>Gravity slowly pulls parts of the cloud together. As material gathers and becomes denser, the conditions for a new star begin to develop.</p>
+        <div class="fact"><strong>DID YOU KNOW?</strong> Molecular clouds are sometimes called stellar nurseries because they are places where stars form.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="chapter">02 — Taking shape</div>
+    <h2>Before the light.</h2>
+    <div class="story-grid">
+      <div class="art"><img src="images/3-protostar.png" alt="Illustration of a protostar and its disk"></div>
+      <div class="copy">
+        <p>As gravity pulls gas inward, the forming object becomes hotter and denser. This young object is called a protostar.</p>
+        <p>Gas and dust can gather in a spinning disk around it. The protostar is heating up, but it has not yet begun sustained hydrogen fusion in its core.</p>
+        <div class="fact"><strong>The KEY Idea</strong> A protostar shines mainly because gravitational energy is converted into heat.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="chapter">03 — A star is born</div>
+    <h2>Finding balance.</h2>
+    <div class="story-grid">
+      <div class="art"><img src="images/4-main-sequence-star.png" alt="Illustration of a golden main-sequence star"></div>
+      <div class="copy">
+        <p>When the core becomes hot and dense enough, hydrogen nuclei begin fusing into helium. This releases energy, and the star enters the main-sequence stage.</p>
+        <p>For much of a star's life, gravity pulling inward is balanced by pressure pushing outward. This stable balance allows the star to shine for a long time.</p>
+        <div class="fact"><strong>STELLAR FACT</strong> Our Sun is currently a main-sequence star. Massive stars like Betelgeuse spend much less time in this stage than the Sun does.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="chapter">04 — The giant</div>
+    <h2>Growing enormous.</h2>
+    <div class="story-grid">
+      <div class="art"><img src="images/5-red-supergiant.png" alt="Illustration of the red supergiant Betelgeuse"></div>
+      <div class="copy">
+        <p>After using much of the hydrogen in its core, a massive star changes. Its outer layers expand enormously and its surface becomes cooler, giving it a reddish appearance.</p>
+        <p>Betelgeuse is currently a red supergiant. It is one of the most recognisable bright stars in the night sky, in the constellation Orion.</p>
+        <div class="fact"><strong>LOOK UP!</strong> Betelgeuse marks one of Orion's shoulders. Its reddish colour makes it stand out among the constellation's stars.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="chapter">05 — The final act</div>
+    <h2>A spectacular ending.</h2>
+    <div class="story-grid">
+      <div class="art"><img src="images/6-supernova.png" alt="Illustration of a supernova explosion"></div>
+      <div class="copy">
+        <p>Massive stars can build increasingly heavy elements in their cores. Eventually, the core can no longer support itself against gravity and collapses.</p>
+        <p>This can trigger a core-collapse supernova: an enormous explosion that blasts material into space. The expelled elements can later become part of new stars and planets.</p>
+        <div class="fact"><strong>IMPORTANT</strong> Betelgeuse is expected to eventually undergo a supernova, but we cannot predict exactly when.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="chapter">06 — What remains</div>
+    <h2>The tiny giant.</h2>
+    <div class="story-grid">
+      <div class="art"><img src="images/7-neutron-star.png" alt="Illustration of a neutron star"></div>
+      <div class="copy">
+        <p>After a core-collapse supernova, the surviving core may become a neutron star: an incredibly dense object made mostly of neutrons.</p>
+        <p>Some neutron stars rotate rapidly and send out beams of radiation. When those beams sweep across Earth, we may detect regular pulses. Such objects are called pulsars.</p>
+        <div class="fact"><strong>HOW DENSE?</strong> Neutron stars pack an extraordinary amount of mass into a sphere only around the size of a city.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="chapter">07 — Your turn</div>
+    <h2>Stellar knowledge test.</h2>
+    <p style="color:var(--muted);line-height:1.8">You've followed a star from its earliest beginnings to its possible final remnant. Let's see what stuck.</p>
+    <div class="quiz">
+      <h3 id="question">What causes a star to shine during its main-sequence stage?</h3>
+      <p>Choose one answer.</p>
+      <div class="answers" id="answers">
+        <button onclick="answer(0)">A. Burning gas like a fire</button>
+        <button onclick="answer(1)">B. Nuclear fusion in its core</button>
+        <button onclick="answer(2)">C. Reflected light from nearby stars</button>
+      </div>
+      <p class="feedback" id="feedback"></p>
+      <button class="secondary" id="nextQuestion" onclick="nextQuiz()" style="display:none">NEXT QUESTION →</button>
+    </div>
+  </article>
+
+  <div class="timeline" id="timeline">
+    <span class="current">CLOUD</span><span>PROTOSTAR</span><span>MAIN SEQUENCE</span><span>SUPERGIANT</span><span>SUPERNOVA</span><span>REMNANT</span><span>QUIZ</span>
+  </div>
+  <div class="controls">
+    <button class="secondary" id="back" onclick="move(-1)">← BACK</button>
+    <button class="primary" id="next" onclick="move(1)">NEXT STAGE →</button>
+  </div>
+</section>
+</main>
+<footer>STARDUST · AN EXPLORATION OF THE LIFE CYCLE OF A MASSIVE STAR</footer>
+
+<script>
+let stage = 0;
+const stories = document.querySelectorAll('.story');
+const labels = document.querySelectorAll('#timeline span');
+
+function startJourney() {
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('journey').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function showStage() {
+  stories.forEach((s,i)=>s.classList.toggle('active',i===stage));
+  labels.forEach((s,i)=>s.classList.toggle('current',i===stage));
+  document.getElementById('count').textContent = String(stage+1).padStart(2,'0')+' / 07';
+  document.getElementById('bar').style.width = ((stage+1)/7*100)+'%';
+  document.getElementById('back').style.visibility = stage===0?'hidden':'visible';
+  document.getElementById('next').style.display = stage===6?'none':'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function move(direction) {
+  stage = Math.max(0,Math.min(6,stage+direction));
+  showStage();
+}
+const questions = [
+  {q:'What causes a star to shine during its main-sequence stage?',a:['Burning gas like a fire','Nuclear fusion in its core','Reflected light from nearby stars'],correct:1,why:'Correct! Hydrogen nuclei fuse into helium, releasing energy.'},
+  {q:'What is Betelgeuse currently classified as?',a:['A red supergiant','A neutron star','A protostar'],correct:0,why:'Exactly! Betelgeuse is currently a red supergiant.'},
+  {q:'What is one possible remnant after a massive star explodes?',a:['A new molecular cloud only','A neutron star','A main-sequence star'],correct:1,why:'Correct! Depending on the core, a neutron star or black hole may remain.'}
+];
+let qi=0;
+function answer(choice) {
+  const q=questions[qi];
+  const buttons=document.querySelectorAll('#answers button');
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.borderColor='#f4b942';});
+  document.getElementById('feedback').textContent=choice===q.correct?q.why:'Not quite! '+q.why;
+  document.getElementById('nextQuestion').style.display='inline-block';
+}
+function nextQuiz() {
+  qi++;
+  if(qi>=questions.length) {
+    document.getElementById('question').textContent='You made it through the stars.';
+    document.querySelector('#answers').innerHTML='<p style="color:#f4b942">Exploration complete. Keep looking up. ✦</p>';
+    document.getElementById('feedback').textContent='Thanks for exploring Stardust: Betelgeuse!';
+    document.getElementById('nextQuestion').style.display='none';
+    return;
+  }
+  const q=questions[qi];
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button onclick="answer('+i+')">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('');
+  document.getElementById('feedback').textContent='';
+  document.getElementById('nextQuestion').style.display='none';
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-<!--STARDUST redeployment - dec 28 -->
+<!--STARDUST redeployment - december 28 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,208 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stardust: The Life of Betelgeuse</title>
   
-//
-
-:root {
-  --bg: #ffffff;
-  --panel: #f7f4ee;
-  --cream: #29251f;
-  --muted: #716b63;
-  --gold: #b47b2c;
-  --orange: #c45e42;
-}
-
-/ typography /
-* {
-  font-family: "Times New Roman", Times, serif !important;
-}
-
-body {
-  background: #ffffff;
-  color: #29251f;
-}
-
-/ header /
-header {
-  border-bottom: 1px solid #e9e5de;
-}
-
-.logo span {
-  color: var(--orange);
-}
-
-/* Headings */
-h1, h2, h3 {
-  color: #29251f;
-}
-
-h1 span {
-  color: var(--orange);
-}
-
-h1 {
-  font-size: clamp(64px, 10vw, 110px);
-}
-
-.story h2 {
-  font-size: clamp(48px, 7vw, 76px);
-}
-
-/* Body text */
-.hero p {
-  color: var(--muted);
-  font-size: 19px;
-  line-height: 1.8;
-}
-
-.copy p {
-  color: #5c554e;
-  font-size: 18px;
-  line-height: 1.85;
-}
-
-/ Artwork blending /
-.art {
-  background: transparent;
-  border: none;
-  padding: 10px;
-}
-
-.art img {
-  width: 100%;
-  max-width: 300px;
-  height: 300px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-.hero img {
-  mix-blend-mode: multiply;
-}
-
-/ progress and timeline /
-.progress {
-  background: #e8e3dc;
-}
-
-.progress-fill {
-  background: var(--orange);
-}
-
-.timeline span {
-  color: #81796f;
-}
-
-.timeline span.current {
-  color: var(--orange);
-}
-
-/ buttons /
-.primary {
-  background: var(--orange);
-  color: #ffffff;
-}
-
-.primary:hover {
-  background: #a94b34;
-}
-
-.secondary {
-  color: #29251f;
-  border-color: #c9c0b5;
-}
-
-/ information boxes /
-.fact {
-  background: #f7f4ee;
-  color: #39332c;
-  border-left-color: var(--orange);
-}
-
-.fact strong {
-  color: var(--orange);
-}
-
-footer {
-  border-color: #e9e5de;
-  color: #81796f;
-}
-
-/ ending page /
-.finale > h2 {
-  font-size: clamp(64px, 9vw, 105px);
-  line-height: 0.98;
-  max-width: 900px;
-}
-
-.finale .copy p {
-  font-size: 21px;
-}
-
-.finale .fact {
-  font-size: 17px;
-}
-
-
-/ final-page /
-.finale-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 55px;
-}
-
-.finale-art {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.finale-art img {
-  width: 100%;
-  max-width: 370px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-.finale-copy p {
-  font-size: 20px;
-  line-height: 1.9;
-  color: #625b52;
-}
-
-.finale-closing {
-  margin-top: 55px;
-  padding: 30px 0;
-  border-top: 1px solid #e9e1d7;
-  text-align: center;
-}
-
-.finale-closing h3 {
-  font-size: clamp(35px, 5vw, 55px);
-  font-weight: normal;
-  color: #c45e42;
-}
-
-.finale-closing p {
-  font-size: 19px;
-  color: #716b63;
-}
-
-.finale-closing div {
-  margin-top: 35px;
-  font-size: 15px;
-  letter-spacing: 4px;
-  color: #b47b2c;
-}
-
-@media(max-width:700px) {
-  .finale-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-}
-
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
@@ -320,6 +118,172 @@ footer { text-align: center; padding: 25px; border-top: 1px solid #ffffff15; col
   header { padding: 18px 5%; }
   main { padding-top: 30px; }
 }
+
+/ white theme /
+
+:root {
+  --bg: #ffffff;
+  --panel: #f7f4ee;
+  --cream: #29251f;
+  --muted: #716b63;
+  --gold: #b47b2c;
+  --orange: #c45e42;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+body {
+  background: #ffffff;
+  color: #29251f;
+}
+
+header, footer {
+  background: #ffffff;
+  border-color: #e9e1d7;
+  color: #716b63;
+}
+
+h1, h2, h3 {
+  color: #29251f;
+  font-weight: normal;
+}
+
+h1 span {
+  color: #c45e42;
+}
+
+.story h2 {
+  font-size: clamp(48px, 7vw, 76px);
+}
+
+.hero p, .copy p {
+  color: #625b52;
+  font-size: 19px;
+  line-height: 1.85;
+}
+
+.chapter, .eyebrow {
+  color: #b47b2c;
+}
+
+.art {
+  background: transparent;
+  border: none;
+  padding: 10px;
+}
+
+.art img, .hero img, .finale-art img {
+  mix-blend-mode: multiply;
+}
+
+.progress, .timeline {
+  color: #81796f;
+}
+
+.progress {
+  background: #e8e3dc;
+}
+
+.progress-fill {
+  background: #c45e42;
+}
+
+.timeline span.current {
+  color: #c45e42;
+}
+
+.primary {
+  background: #c45e42;
+  color: white;
+}
+
+.primary:hover {
+  background: #a94b34;
+}
+
+.secondary {
+  background: transparent;
+  color: #29251f;
+  border-color: #c9c0b5;
+}
+
+.fact {
+  background: #f7f4ee;
+  color: #39332c;
+  border-left-color: #c45e42;
+}
+
+.fact strong {
+  color: #c45e42;
+}
+
+/ final chapter /
+
+.finale > h2 {
+  font-size: clamp(65px, 9vw, 105px);
+  line-height: .98;
+  max-width: 900px;
+}
+
+.finale-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.finale-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.finale-art img {
+  width: 100%;
+  max-width: 370px;
+  object-fit: contain;
+}
+
+.finale-copy p {
+  font-size: 20px;
+  line-height: 1.9;
+  color: #625b52;
+}
+
+.finale-closing {
+  margin-top: 55px;
+  padding: 30px 0;
+  border-top: 1px solid #e9e1d7;
+  text-align: center;
+}
+
+.finale-closing h3 {
+  font-size: clamp(35px, 5vw, 55px);
+  color: #c45e42;
+}
+
+.finale-closing p {
+  font-size: 19px;
+  color: #716b63;
+}
+
+.finale-closing div {
+  margin-top: 35px;
+  font-size: 15px;
+  letter-spacing: 4px;
+  color: #b47b2c;
+}
+
+@media(max-width:700px) {
+  .finale-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -424,47 +388,48 @@ footer { text-align: center; padding: 25px; border-top: 1px solid #ffffff15; col
 
  
 
+
 <article class="story finale">
+
   <div class="chapter">07 - THE STORY CONTINUES</div>
+
+  <div class="finale-icon">
+    <img src="images/1-betelguese-cover.png"
+         alt="Hand-drawn Betelgeuse illustration">
+  </div>
 
   <h2>And the universe goes on...</h2>
 
-  <div class="finale-grid">
-    <div class="finale-art">
-      <img src="images/1-betelguese-cover.png"
-           alt="Hand-drawn illustration of Betelgeuse">
-    </div>
+  <div class="finale-copy">
+    <p>
+      From a quiet cloud of gas and dust to an enormous
+      red supergiant, Betelgeuse has travelled through
+      an extraordinary stellar journey.
+    </p>
 
-    <div class="finale-copy">
-      <p>
-        From a quiet cloud of gas and dust to an enormous
-        red supergiant, Betelgeuse has travelled through
-        an extraordinary stellar journey.
-      </p>
+    <p>
+      One day, it is expected to end its life in a
+      supernova, releasing elements into the surrounding
+      universe.
+    </p>
 
-      <p>
-        One day, it is expected to end its life in a
-        supernova, releasing elements into the surrounding
-        universe.
-      </p>
-
-      <p>
-        Its collapsed core could become a neutron star
-        or a black hole. Its scattered elements may
-        become part of new stars and planets.
-      </p>
-    </div>
+    <p>
+      Its collapsed core could become a neutron star
+      or a black hole. Its scattered elements may
+      become part of new stars and planets.
+    </p>
   </div>
 
   <div class="finale-closing">
-    <h3>Every ending begins something new <3</h3>
+    <h3>Every ending begins something new<33</h3>
     <p>
-      The stars are not simply lights in the sky.
-      They are stories written across time.
+      The stars are not simply lights in the sky. They are what we make of them, stories written and beautified across time.
     </p>
     <div>Keep Looking Up ✦</div>
   </div>
+
 </article>
+
 
 
   <div class="timeline" id="timeline">
